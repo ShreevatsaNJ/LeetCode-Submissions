@@ -1,6 +1,6 @@
 class Solution:
     def findDelayedArrivalTime(self, arrivalTime: int, delayedTime: int) -> int:
-        ans=arrivalTime+delayedTime
-        if ans>=24:
-            ans=ans-24
-        return ans
+        result=arrivalTime+delayedTime
+        if result>=24:
+            result-=24
+        return result

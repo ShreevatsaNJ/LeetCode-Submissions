@@ -21,6 +21,6 @@ class Solution:
                     valid=False
                     break
             if valid:
-                len1+=len(words[i])
+                len1+=sum(count.values())
             i+=1
         return len1

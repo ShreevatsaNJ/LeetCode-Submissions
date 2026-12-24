@@ -8,16 +8,14 @@ class Solution:
 
         while r<n:
             total+=nums[r]
-
             while total>=target:
                 window=(r-l)+1
                 min_length=min(window,min_length)
 
                 total-=nums[l]
                 l+=1
-
             r+=1
-
+            
         if min_length==float('inf'):
             return 0
 

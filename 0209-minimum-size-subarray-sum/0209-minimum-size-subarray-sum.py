@@ -15,7 +15,7 @@ class Solution:
                 total-=nums[l]
                 l+=1
             r+=1
-            
+
         if min_length==float('inf'):
             return 0
 

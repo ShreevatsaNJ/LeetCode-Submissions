@@ -1,39 +1,28 @@
 class Solution:
     def findAnagrams(self, s: str, p: str) -> list[int]:
-        k=len(p)
-        lst=[]
-        p_count={}
-
+        if len(p) > len(s):
+            return []
+        n = len(s)
+        dict_p = {}
         for i in p:
-            if i in p_count:
-                p_count[i]+=1
-            else:
-                p_count[i]=1
+            dict_p[i] = dict_p.get(i, 0) + 1
 
-        first=s[:k]
-        f_count={}
+        ans = []
+        temp_dict = {}
+        k = len(p)
+        for i in range(0, k):
+            temp_dict[s[i]] = temp_dict.get(s[i], 0) + 1
 
-        for i in first:
-            if i in f_count:
-                f_count[i]+=1
-            else:
-                f_count[i]=1
+        if dict_p == temp_dict:
+            ans.append(0)
 
-        if p_count==f_count:
-            lst.append(0)
+        for right in range(n - k):
+            temp_dict[s[right]] -= 1
+            if temp_dict[s[right]] == 0:
+                del temp_dict[s[right]]
+            temp_dict[s[right + k]] = temp_dict.get(s[right + k], 0) + 1
+            
+            if dict_p == temp_dict:
+                ans.append(right + 1)
 
-        for r in range(k,len(s)):
-            f_count[first[0]]-=1
-            if f_count[first[0]]==0:
-                del[f_count[first[0]]]
-                
-            first=first[1:]+s[r]
-
-            if s[r] in f_count:
-                f_count[s[r]]+=1
-            else:
-                f_count[s[r]]=1
-
-            if p_count==f_count:
-                lst.append((r-len(p))+1)
-        return lst
+        return ans

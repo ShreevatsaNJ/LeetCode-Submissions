@@ -2,8 +2,7 @@ class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
         count={}
         lst=[]
-        if len(nums)==k:
-            return nums
+        
         for i in nums:
             if i in count:
                 count[i]+=1

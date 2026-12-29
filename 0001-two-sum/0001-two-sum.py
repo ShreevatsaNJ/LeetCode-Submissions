@@ -6,9 +6,9 @@ class Solution:
                     return i,j """
         count = {}
         for i in range(len(nums)):
-            count[nums[i]] = i
-            
+            count[nums[i]]=i
+        
         for i in range(len(nums)):
-            if target -nums[i] in count:
-                if count[target - nums[i]] != i:
-                    return [i,count[target-nums[i]]]
+            if target-nums[i] in count:
+                if count[target-nums[i]]!=i:
+                    return i,count[target-nums[i]]
